@@ -1,0 +1,86 @@
+/*
+ * Styles for the wake word panel.
+ *
+ * Only what `ctx.ui` has no primitive for: the level meter with its threshold mark, the row of
+ * wake word chips, and a compact form row. Everything else uses WebUI's own classes (sheet, rowbar,
+ * section, btn, log, stat, field, mountrow), so the panel follows the theme.
+ *
+ * Every class here starts with `ww-` so it cannot collide with WebUI's classes or another World's.
+ * Colours come only from WebUI's variables.
+ *
+ * The meter is not `ui.progress`: that is a share-of-a-whole bar, and this one needs a threshold
+ * mark that the fill crosses.
+ */
+
+.ww-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 14px;
+  margin: 6px 0 2px;
+}
+.ww-form .fieldrow { margin: 0; }
+.ww-form .fieldrow > select.field { min-width: 14em; }
+
+.ww-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 4px;
+}
+/* the words box is empty until something is usable: say so on one line, not a 60px hole */
+.ww-chips > .placeholder {
+  padding: 6px 0;
+  text-align: left;
+}
+/* `.mname` is a fixed 6.2em, which breaks "SenseVoiceSmall (FunASR)" in the middle of a word.
+   Widened rather than shortened, so both rows keep their state column lined up. */
+.mountrow .mname.ww-name {
+  width: 20em;
+  word-break: normal;
+}
+/* at this width the framework turns the row into a grid and lets the name size itself */
+@container webui-content (max-width: 560px) {
+  .mountrow .mname.ww-name { width: auto; }
+}
+
+.ww-meterrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 4px;
+}
+.ww-meter {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--sheet-3);
+  border: 1px solid var(--line-2);
+  overflow: hidden;
+}
+.ww-meterfill {
+  height: 100%;
+  width: 0;
+  background: var(--line-strong);
+  transition: width 90ms linear;
+}
+/* while a wake word has armed the capture, the fill takes the accent: you are being listened to */
+.ww-meterfill.on { background: var(--accent); }
+.ww-metermark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+  opacity: 0.6;
+}
+.ww-readout {
+  min-width: 11em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.mountrow .mstate.ww-bad { color: var(--danger); }

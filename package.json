@@ -1,0 +1,70 @@
+{
+  "name": "cortico-world-wakeword",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cortico World: a custom voice wake word. A local keyword spotter listens for the name you pick, then what you say after it is transcribed by SenseVoice and delivered to the bot as an event.",
+  "repository": {"type": "git", "url": "git+https://github.com/11gellow/cortico-world-wakeword.git"},
+  "license": "MIT",
+  "keywords": [
+    "cortico-world",
+    "cortico",
+    "wake-word",
+    "keyword-spotting",
+    "kws",
+    "asr",
+    "speech-recognition"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "os": ["win32", "darwin", "linux"],
+  "packageManager": "pnpm@11.28.6",
+  "main": "./src/index.ts",
+  "cortico": {
+    "kind": "world",
+    "api": 6,
+    "displayName": "语音唤醒词",
+    "describe": "describe.json",
+    "webUiClient": "dist/webui.js",
+    "webUiStyle": "dist/webui.css",
+    "tags": ["voice", "local", "external-setup", "sensitive-data", "experimental"],
+    "locales": {
+      "zh": {
+        "displayName": "语音唤醒词",
+        "description": "使用自定义中文唤醒词与桌宠进行语音交互。唤醒检测和语音转写均在本机完成，识别结果会发送给桌宠。"
+      },
+      "en": {
+        "displayName": "Wake Word",
+        "description": "Say the bot's name instead of pressing a key. A lightweight keyword spotter runs locally; recognition starts only once the wake word is heard, and only what follows it is delivered."
+      }
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "describe.json"
+  ],
+  "scripts": {
+    "build": "node scripts/build-webui.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.web.json"
+  },
+  "dependencies": {
+    "audify": "^1.10.1",
+    "pinyin-pro": "^3.29.5",
+    "sherpa-onnx-node": "1.13.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "cortico": "^0.2.19",
+    "esbuild": "^0.28.2",
+    "jsdom": "^30.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.12"
+  }
+}

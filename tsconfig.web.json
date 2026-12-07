@@ -1,0 +1,9 @@
+{
+  // The WebUI panel runs in the browser, so it needs DOM types the Node tsconfig leaves out.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src/webui/**/*.ts", "tests/webui.test.ts", "tests/helpers/stub-panel.ts"],
+  "exclude": ["node_modules", "dist"]
+}
